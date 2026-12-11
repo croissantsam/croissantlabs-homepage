@@ -1,4 +1,5 @@
 import { getMessages, useI18n } from "@/utils/i18n";
+import { canonicalLink } from "@/utils/routes";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/{-$locale}/(home)/contact")({
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/{-$locale}/(home)/contact")({
         { title: messages.contactPage.metaTitle },
         { name: "description", content: messages.contactPage.metaDescription },
       ],
+      links: [canonicalLink(params.locale, "/contact")],
     };
   },
   staticData: {

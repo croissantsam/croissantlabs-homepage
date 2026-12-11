@@ -1,6 +1,7 @@
 import { getAppDetailPath } from "@/utils/app-routes";
 import { getAppIcon, getAppTint } from "@/utils/apps";
 import { getAppItems, getMessages, useI18n } from "@/utils/i18n";
+import { canonicalLink } from "@/utils/routes";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/{-$locale}/(home)/apps/")({
         { title: messages.appsPage.metaTitle },
         { name: "description", content: messages.appsPage.metaDescription },
       ],
+      links: [canonicalLink(params.locale, "/apps")],
     };
   },
   staticData: {

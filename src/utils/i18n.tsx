@@ -110,12 +110,9 @@ const dictionaries = {
         },
       ],
       appsTitle: "Nos apps",
-      appsSubtitle: "Cliquez pour prévisualiser — chaque projet a sa page dédiée.",
+      appsSubtitle: "Survolez une carte pour l'aperçu, cliquez pour ouvrir sa page.",
       seeAll: "Tout voir",
       focusLabel: "Focus produit",
-      playerLabel: "En direct · Radio Cigale",
-      playerTitle: "Les cigales de 14h",
-      playerSubtitle: "Podcast · saison 3",
       recentTitle: "Activité récente",
       activity: [
         {
@@ -239,6 +236,12 @@ const dictionaries = {
         description:
           "Support bilingue FR/EN avec un système de locales personnalisé intégré au routeur.",
       },
+    },
+    notFound: {
+      title: "Cette page n'existe pas",
+      body: "Le lien est peut-être ancien, ou l'adresse contient une faute de frappe. Revenez à l'accueil ou parcourez les projets.",
+      homeCta: "Retour à l'accueil",
+      appsCta: "Voir les projets",
     },
     apps: [
       {
@@ -673,12 +676,9 @@ const dictionaries = {
         },
       ],
       appsTitle: "Featured apps",
-      appsSubtitle: "Click any card for a quick preview — every project has its own page.",
+      appsSubtitle: "Hover a card for a preview, click it to open its page.",
       seeAll: "View all",
       focusLabel: "Product focus",
-      playerLabel: "Live · Radio Cigale",
-      playerTitle: "The 2pm cicadas",
-      playerSubtitle: "Podcast · season 3",
       recentTitle: "Recent activity",
       activity: [
         {
@@ -802,6 +802,12 @@ const dictionaries = {
         description:
           "Bilingual FR/EN support with a custom locale system integrated into the router.",
       },
+    },
+    notFound: {
+      title: "This page does not exist",
+      body: "The link may be old, or the address has a typo. Go back home or browse the projects.",
+      homeCta: "Back home",
+      appsCta: "See the projects",
     },
     apps: [
       {

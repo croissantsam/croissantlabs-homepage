@@ -111,10 +111,6 @@ export function getAppLinks(id: string): AppLink[] {
   return getApp(id)?.links ?? [];
 }
 
-export function getAppLink(id: string): string {
-  return getApp(id)?.links[0]?.href ?? "#";
-}
-
 export function getAppRepo(id: string): string | undefined {
   return getApp(id)?.repo;
 }

@@ -43,6 +43,19 @@ export function getNavItems(locale: Locale): NavItem[] {
   ];
 }
 
-export function normalizeNavPath(path: string, locale?: string) {
-  return path.replace("/{-$locale}", locale ? `/${locale}` : "");
+const FALLBACK_SITE_URL = "https://croissantlabs.com";
+
+/** Public origin of the site, without a trailing slash. */
+export function getSiteUrl(): string {
+  const serverUrl = typeof process !== "undefined" ? process.env?.SITE_URL : undefined;
+  const url = serverUrl || import.meta.env.VITE_SITE_URL || FALLBACK_SITE_URL;
+
+  return url.replace(/\/+$/, "");
+}
+
+/** Canonical link tag for a localized page. `path` starts with a slash or is empty. */
+export function canonicalLink(locale: string | undefined, path = "") {
+  const lang = locale === "en" ? "en" : "fr";
+
+  return { rel: "canonical", href: `${getSiteUrl()}/${lang}${path}` };
 }

@@ -2,6 +2,7 @@ import { AppDetailPage } from "@/components/AppDetailPage";
 import { getAppRepo } from "@/utils/apps";
 import { getLatestAppCommits } from "@/utils/github-activity";
 import { getAppById } from "@/utils/i18n";
+import { canonicalLink } from "@/utils/routes";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/{-$locale}/(home)/apps/pastryvital")({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/{-$locale}/(home)/apps/pastryvital")({
         { title: `${app.name} — CroissantLabs` },
         { name: "description", content: app.tagline },
       ],
+      links: [canonicalLink(params.locale, "/apps/pastryvital")],
     };
   },
   staticData: {

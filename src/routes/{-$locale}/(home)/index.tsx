@@ -7,17 +7,9 @@ import {
 } from "@/utils/github-activity";
 import { getAppItems, getMessages, useI18n } from "@/utils/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { canonicalLink } from "@/utils/routes";
 import { useMemo, useState } from "react";
-import {
-  ArrowRight,
-  ChevronRight,
-  ExternalLink,
-  Heart,
-  Music4,
-  Pause,
-  Play,
-  Star,
-} from "lucide-react";
+import { ArrowRight, ChevronRight, ExternalLink, Star } from "lucide-react";
 
 export const Route = createFileRoute("/{-$locale}/(home)/")({
   loader: async () => {
@@ -40,8 +32,8 @@ export const Route = createFileRoute("/{-$locale}/(home)/")({
           content: messages.home.ogDescription,
         },
         { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
       ],
+      links: [canonicalLink(params.locale)],
     };
   },
   staticData: {
@@ -54,9 +46,7 @@ function Landing() {
   const { locale, messages } = useI18n();
   const loaderData = Route.useLoaderData();
   const apps = getAppItems(locale);
-  const [selectedApp, setSelectedApp] = useState<string>("pastryvital");
-  const [liked, setLiked] = useState<Set<string>>(new Set(["pastryvital"]));
-  const [playing, setPlaying] = useState(false);
+  const [previewApp, setPreviewApp] = useState<string>("pastryvital");
 
   const { data: gitHubActivities = [] } = useGitHubActivities(loaderData?.activities);
 
@@ -90,20 +80,9 @@ function Landing() {
   }, [gitHubActivities, messages.home.activity, locale]);
 
   const app = useMemo(
-    () => apps.find((item) => item.id === selectedApp) ?? apps[0],
-    [apps, selectedApp],
+    () => apps.find((item) => item.id === previewApp) ?? apps[0],
+    [apps, previewApp],
   );
-
-  const toggleLike = (id: string) => {
-    setLiked((prev) => {
-      const next = new Set(prev);
-
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-
-      return next;
-    });
-  };
 
   const latestActivityAgo = activityList[0]?.ago;
 
@@ -262,44 +241,26 @@ function Landing() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {apps.map((item) => {
               const Icon = getAppIcon(item.id);
-              const isSelected = item.id === selectedApp;
-              const isLiked = liked.has(item.id);
               const tint = getAppTint(item.id);
 
               return (
-                <button
+                <Link
                   key={item.id}
-                  onClick={() => setSelectedApp(item.id)}
-                  className={`app-card relative overflow-hidden rounded-2xl p-4 text-left transition-all ${
-                    isSelected
-                      ? "scale-[1.01] ring-2 ring-offset-2 ring-offset-transparent"
-                      : "hover:scale-[1.01]"
-                  }`}
+                  to={getAppDetailPath(item.id)}
+                  params={{ locale }}
+                  onMouseEnter={() => setPreviewApp(item.id)}
+                  onFocus={() => setPreviewApp(item.id)}
+                  className="app-card relative block overflow-hidden rounded-2xl p-4 text-left transition-all hover:scale-[1.01] hover:shadow-[0_10px_30px_-10px_var(--app-tint)] focus-visible:scale-[1.01] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                   style={{
                     ["--app-tint" as string]: tint,
-                    boxShadow: isSelected ? `0 10px 30px -10px ${tint}` : undefined,
                     ["--tw-ring-color" as string]: tint,
                   }}
                 >
-                  <div className="flex items-start justify-between">
-                    <div
-                      className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-md"
-                      style={{ background: tint }}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        toggleLike(item.id);
-                      }}
-                      className="glass-tint flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition hover:scale-110"
-                    >
-                      <Heart
-                        className={`h-3.5 w-3.5 transition ${isLiked ? "fill-current" : ""}`}
-                        style={{ color: isLiked ? "var(--terracotta)" : undefined }}
-                      />
-                    </div>
+                  <div
+                    className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-md"
+                    style={{ background: tint }}
+                  >
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <div className="mt-3">
@@ -324,7 +285,7 @@ function Landing() {
                     <div className="text-muted-foreground mt-1 text-xs">{item.tagline}</div>
                     <div className="text-muted-foreground mt-3 text-[11px]">{item.kind}</div>
                   </div>
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -395,51 +356,6 @@ function Landing() {
             </Link>
           </div>
 
-          <div className="glass rounded-3xl p-5">
-            <div className="flex items-center justify-between">
-              <div className="text-muted-foreground text-[10px] tracking-widest uppercase">
-                {messages.home.playerLabel}
-              </div>
-              <span
-                className="h-2 w-2 animate-pulse rounded-full"
-                style={{ background: "var(--terracotta)" }}
-              />
-            </div>
-            <div className="mt-3 flex items-center gap-3">
-              <div
-                className="flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg"
-                style={{
-                  background: "linear-gradient(135deg, var(--lavender), var(--mediterranean))",
-                }}
-              >
-                <Music4 className="h-6 w-6 text-white" />
-              </div>
-              <div className="min-w-0">
-                <div className="truncate font-medium">{messages.home.playerTitle}</div>
-                <div className="text-muted-foreground truncate text-xs">
-                  {messages.home.playerSubtitle}
-                </div>
-              </div>
-              <button
-                onClick={() => setPlaying((value) => !value)}
-                className="ml-auto flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg transition hover:scale-105"
-                style={{
-                  background: "linear-gradient(135deg, var(--terracotta), var(--sunset))",
-                }}
-              >
-                {playing ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
-              </button>
-            </div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/50">
-              <div
-                className="h-full transition-all"
-                style={{
-                  width: playing ? "62%" : "18%",
-                  background: "linear-gradient(90deg, var(--terracotta), var(--sunset))",
-                }}
-              />
-            </div>
-          </div>
         </div>
       </section>
 
